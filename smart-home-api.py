@@ -1,0 +1,186 @@
+from fastapi import FastAPI
+from fastapi import Header, HTTPException
+from pydantic import BaseModel
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"message": "Smart Home API"}
+
+
+# --- Request body models (Pydantic) ---
+
+class DeviceCreate(BaseModel):
+    name: str
+    device_type: str
+
+class DeviceStateUpdate(BaseModel):
+    status: str
+
+class AutomationCreate(BaseModel):
+    name: str
+    trigger: str
+    action: str
+
+class AutomationUpdate(BaseModel):
+    enabled: bool
+
+class UserCreate(BaseModel):
+    username: str
+    email: str
+    password: str
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+# --- Devices endpoint ---
+
+@app.get("/devices")
+def get_devices():
+    return {
+        "devices": [
+            {"id": 1, "name": "Living Room Light", "type": "light", "status": "on"},
+            {"id": 2, "name": "Bedroom Thermostat", "type": "thermostat", "status": "off"}
+        ]
+    }
+
+@app.get("/devices/{device_id}")
+def get_device(device_id: int):
+    return {"id": device_id, "name": "Living Room Light", "type": "light", "status": "on"}
+    
+@app.post("/devices")
+def create_device(device: DeviceCreate):
+    return {
+        "id": 3,
+        "name": device.name,
+        "type": device.device_type,
+        "status": "off",
+        "message": "Device created successfully",
+    }
+
+@app.put("/devices/{device_id}/state")
+def update_device_state(device_id: int, update: DeviceStateUpdate):
+    return {
+        "id": device_id,
+        "status": update.status,
+        "message": "Device state updated successfully",
+    }
+
+@app.delete("/devices/{device_id}")
+def delete_device(device_id: int):
+    return {
+        "id": device_id,
+        "message": "Device deleted successfully"
+    }
+
+
+# --- Automations endpoint ---
+
+@app.get("/automations")
+def get_automations():
+    return {
+        "automations": [
+            {
+                "id": 1,
+                "name": "Sunset Lighting",
+                "trigger": "sunset",
+                "action": "turn on living room lights",
+                "enabled": True
+            },
+            {
+                "id": 2,
+                "name": "Morning Thermostat",
+                "trigger": "7:00 AM weekdays",
+                "action": "set temperature to 70°F",
+                "enabled": False
+            }
+        ]
+    }
+
+@app.get("/automations/{automation_id}")
+def get_automation(automation_id: int):
+    return {
+        "id": automation_id,
+        "name": "Sunset Lighting",
+        "trigger": "sunset",
+        "action": "turn on living room lights",
+        "enabled": True
+    }
+
+@app.post("/automations")
+def create_automation(automation: AutomationCreate):
+    return {
+        "id": 3,
+        "name": automation.name,
+        "trigger": automation.trigger,
+        "action": automation.action,
+        "enabled": True,
+        "message": "Automation created successfully",
+    }
+
+
+@app.put("/automations/{automation_id}")
+def update_automation(automation_id: int, update: AutomationUpdate):
+    return {
+        "id": automation_id,
+        "enabled": update.enabled,
+        "message": "Automation updated successfully",
+    }
+
+@app.delete("/automations/{automation_id}")
+def delete_automation(automation_id: int):
+    return {
+        "id": automation_id,
+        "message": "Automation deleted successfully"
+    }
+
+
+# --- Users endpoint ---
+
+@app.get("/users")
+def get_users():
+    return {
+        "users": [
+            {"id": 1, "username": "admin", "email": "admin@smarthome.local", "role": "admin"},
+            {"id": 2, "username": "ashley", "email": "max@example.com", "role": "user"}
+        ]
+    }
+
+@app.post("/users")
+def create_user(user: UserCreate):
+    return {
+        "id": 3,
+        "username": user.username,
+        "email": user.email,
+        "role": "user",
+        "message": "User account created successfully",
+    }
+
+@app.delete("/users/{user_id}")
+def delete_user(user_id: int):
+    return {
+        "id": user_id,
+        "message": "User deleted successfully"
+    }
+
+
+# --- Auth endpoint ---
+
+@app.post("/auth/login")
+def login(req: LoginRequest):
+    return {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
+        "user_id": 1,
+        "username": req.username,
+        "message": "Login successful",
+    }
+
+@app.post("/auth/logout")
+def logout(authorization: str | None = Header(default=None)):
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+
+    return {"message": "Logout successful"}
+
