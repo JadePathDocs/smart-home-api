@@ -1,7 +1,8 @@
-from fastapi import FastAPI
-from fastapi import Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
+
 app = FastAPI()
+
 
 @app.get("/")
 def read_root():
@@ -14,21 +15,26 @@ class DeviceCreate(BaseModel):
     name: str
     device_type: str
 
+
 class DeviceStateUpdate(BaseModel):
     status: str
+
 
 class AutomationCreate(BaseModel):
     name: str
     trigger: str
     action: str
 
+
 class AutomationUpdate(BaseModel):
     enabled: bool
+
 
 class UserCreate(BaseModel):
     username: str
     email: str
     password: str
+
 
 class LoginRequest(BaseModel):
     username: str
@@ -42,16 +48,22 @@ def get_devices():
     return {
         "devices": [
             {"id": 1, "name": "Living Room Light", "type": "light", "status": "on"},
-            {"id": 2, "name": "Bedroom Thermostat", "type": "thermostat", "status": "off"}
+            {"id": 2, "name": "Bedroom Thermostat", "type": "thermostat", "status": "off"},
         ]
     }
+
 
 @app.get("/devices/{device_id}")
 def get_device(device_id: int):
     return {"id": device_id, "name": "Living Room Light", "type": "light", "status": "on"}
-    
+
+
 @app.post("/devices")
-def create_device(device: DeviceCreate):
+def create_device(device: DeviceCreate, authorization: str | None = Header(default=None)):
+    # Mock auth check that just checks if "Bearer" exists; would normally be more robust
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+    
     return {
         "id": 3,
         "name": device.name,
@@ -60,19 +72,27 @@ def create_device(device: DeviceCreate):
         "message": "Device created successfully",
     }
 
+
 @app.put("/devices/{device_id}/state")
-def update_device_state(device_id: int, update: DeviceStateUpdate):
+def update_device_state(device_id: int, update: DeviceStateUpdate, authorization: str | None = Header(default=None)):
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+    
     return {
         "id": device_id,
         "status": update.status,
         "message": "Device state updated successfully",
     }
 
+
 @app.delete("/devices/{device_id}")
-def delete_device(device_id: int):
+def delete_device(device_id: int, authorization: str | None = Header(default=None)):
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+    
     return {
         "id": device_id,
-        "message": "Device deleted successfully"
+        "message": "Device deleted successfully",
     }
 
 
@@ -87,17 +107,18 @@ def get_automations():
                 "name": "Sunset Lighting",
                 "trigger": "sunset",
                 "action": "turn on living room lights",
-                "enabled": True
+                "enabled": True,
             },
             {
                 "id": 2,
                 "name": "Morning Thermostat",
                 "trigger": "7:00 AM weekdays",
                 "action": "set temperature to 70°F",
-                "enabled": False
-            }
+                "enabled": False,
+            },
         ]
     }
+
 
 @app.get("/automations/{automation_id}")
 def get_automation(automation_id: int):
@@ -106,11 +127,15 @@ def get_automation(automation_id: int):
         "name": "Sunset Lighting",
         "trigger": "sunset",
         "action": "turn on living room lights",
-        "enabled": True
+        "enabled": True,
     }
 
+
 @app.post("/automations")
-def create_automation(automation: AutomationCreate):
+def create_automation(automation: AutomationCreate, authorization: str | None = Header(default=None)):
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+    
     return {
         "id": 3,
         "name": automation.name,
@@ -122,31 +147,42 @@ def create_automation(automation: AutomationCreate):
 
 
 @app.put("/automations/{automation_id}")
-def update_automation(automation_id: int, update: AutomationUpdate):
+def update_automation(automation_id: int, update: AutomationUpdate, authorization: str | None = Header(default=None)):
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+    
     return {
         "id": automation_id,
         "enabled": update.enabled,
         "message": "Automation updated successfully",
     }
 
+
 @app.delete("/automations/{automation_id}")
-def delete_automation(automation_id: int):
+def delete_automation(automation_id: int, authorization: str | None = Header(default=None)):
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+    
     return {
         "id": automation_id,
-        "message": "Automation deleted successfully"
+         "message": "Automation deleted successfully",
     }
 
 
 # --- Users endpoint ---
 
 @app.get("/users")
-def get_users():
+def get_users(authorization: str | None = Header(default=None)):
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+    
     return {
         "users": [
             {"id": 1, "username": "admin", "email": "admin@smarthome.local", "role": "admin"},
-            {"id": 2, "username": "ashley", "email": "max@example.com", "role": "user"}
+            {"id": 2, "username": "ashley", "email": "ashley@example.com", "role": "user"},
         ]
     }
+
 
 @app.post("/users")
 def create_user(user: UserCreate):
@@ -158,11 +194,15 @@ def create_user(user: UserCreate):
         "message": "User account created successfully",
     }
 
+
 @app.delete("/users/{user_id}")
-def delete_user(user_id: int):
+def delete_user(user_id: int, authorization: str | None = Header(default=None)):
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
+    
     return {
         "id": user_id,
-        "message": "User deleted successfully"
+         "message": "User deleted successfully",
     }
 
 
@@ -177,10 +217,10 @@ def login(req: LoginRequest):
         "message": "Login successful",
     }
 
+
 @app.post("/auth/logout")
 def logout(authorization: str | None = Header(default=None)):
     if authorization is None or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
 
     return {"message": "Logout successful"}
-
