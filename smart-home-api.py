@@ -17,7 +17,7 @@ class DeviceCreate(BaseModel):
 
 
 class DeviceStateUpdate(BaseModel):
-    status: str
+    is_active: bool
 
 
 class AutomationCreate(BaseModel):
@@ -47,15 +47,15 @@ class LoginRequest(BaseModel):
 def get_devices():
     return {
         "devices": [
-            {"id": 1, "name": "Living Room Light", "device_type": "light", "status": "on"},
-            {"id": 2, "name": "Bedroom Thermostat", "device_type": "thermostat", "status": "off"},
+            {"id": 1, "name": "Living Room Light", "device_type": "light", "is_active": True},
+            {"id": 2, "name": "Bedroom Thermostat", "device_type": "thermostat", "is_active": False},
         ]
     }
 
 
 @app.get("/devices/{device_id}")
 def get_device(device_id: int):
-    return {"id": device_id, "name": "Living Room Light", "device_type": "light", "status": "on"}
+    return {"id": device_id, "name": "Living Room Light", "device_type": "light", "is_active": True}
 
 
 @app.post("/devices")
@@ -68,7 +68,7 @@ def create_device(device: DeviceCreate, authorization: str | None = Header(defau
         "id": 3,
         "name": device.name,
         "device_type": device.device_type,
-        "status": "off",
+        "is_active": False,
         "message": "Device created successfully",
     }
 
@@ -80,7 +80,7 @@ def update_device_state(device_id: int, update: DeviceStateUpdate, authorization
     
     return {
         "id": device_id,
-        "status": update.status,
+        "is_active": update.is_active,
         "message": "Device state updated successfully",
     }
 
