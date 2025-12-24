@@ -47,15 +47,15 @@ class LoginRequest(BaseModel):
 def get_devices():
     return {
         "devices": [
-            {"id": 1, "name": "Living Room Light", "type": "light", "status": "on"},
-            {"id": 2, "name": "Bedroom Thermostat", "type": "thermostat", "status": "off"},
+            {"id": 1, "name": "Living Room Light", "device_type": "light", "status": "on"},
+            {"id": 2, "name": "Bedroom Thermostat", "device_type": "thermostat", "status": "off"},
         ]
     }
 
 
 @app.get("/devices/{device_id}")
 def get_device(device_id: int):
-    return {"id": device_id, "name": "Living Room Light", "type": "light", "status": "on"}
+    return {"id": device_id, "name": "Living Room Light", "device_type": "light", "status": "on"}
 
 
 @app.post("/devices")
@@ -67,7 +67,7 @@ def create_device(device: DeviceCreate, authorization: str | None = Header(defau
     return {
         "id": 3,
         "name": device.name,
-        "type": device.device_type,
+        "device_type": device.device_type,
         "status": "off",
         "message": "Device created successfully",
     }
