@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, status
 from pydantic import BaseModel
 
 app = FastAPI()
@@ -85,15 +85,12 @@ def update_device_state(device_id: int, update: DeviceStateUpdate, authorization
     }
 
 
-@app.delete("/devices/{device_id}")
+@app.delete("/devices/{device_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_device(device_id: int, authorization: str | None = Header(default=None)):
     if authorization is None or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
     
-    return {
-        "id": device_id,
-        "message": "Device deleted successfully",
-    }
+    return None
 
 
 # --- Automations endpoint ---
@@ -158,15 +155,12 @@ def update_automation(automation_id: int, update: AutomationUpdate, authorizatio
     }
 
 
-@app.delete("/automations/{automation_id}")
+@app.delete("/automations/{automation_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_automation(automation_id: int, authorization: str | None = Header(default=None)):
     if authorization is None or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
     
-    return {
-        "id": automation_id,
-         "message": "Automation deleted successfully",
-    }
+    return None
 
 
 # --- Users endpoint ---
@@ -195,15 +189,12 @@ def create_user(user: UserCreate):
     }
 
 
-@app.delete("/users/{user_id}")
+@app.delete("/users/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_user(user_id: int, authorization: str | None = Header(default=None)):
     if authorization is None or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
     
-    return {
-        "id": user_id,
-         "message": "User deleted successfully",
-    }
+    return None
 
 
 # --- Auth endpoint ---
