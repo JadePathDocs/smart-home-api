@@ -58,7 +58,7 @@ def get_device(device_id: int):
     return {"id": device_id, "name": "Living Room Light", "device_type": "light", "is_active": True}
 
 
-@app.post("/devices")
+@app.post("/devices", status_code=status.HTTP_201_CREATED)
 def create_device(device: DeviceCreate, authorization: str | None = Header(default=None)):
     # Mock auth check that just checks if "Bearer" exists; would normally be more robust
     if authorization is None or not authorization.startswith("Bearer "):
@@ -68,8 +68,7 @@ def create_device(device: DeviceCreate, authorization: str | None = Header(defau
         "id": 3,
         "name": device.name,
         "device_type": device.device_type,
-        "is_active": False,
-        "message": "Device created successfully",
+        "is_active": False,        
     }
 
 
@@ -81,7 +80,6 @@ def update_device_state(device_id: int, update: DeviceStateUpdate, authorization
     return {
         "id": device_id,
         "is_active": update.is_active,
-        "message": "Device state updated successfully",
     }
 
 
@@ -128,7 +126,7 @@ def get_automation(automation_id: int):
     }
 
 
-@app.post("/automations")
+@app.post("/automations", status_code=status.HTTP_201_CREATED)
 def create_automation(automation: AutomationCreate, authorization: str | None = Header(default=None)):
     if authorization is None or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
@@ -139,7 +137,6 @@ def create_automation(automation: AutomationCreate, authorization: str | None = 
         "trigger": automation.trigger,
         "action": automation.action,
         "enabled": True,
-        "message": "Automation created successfully",
     }
 
 
@@ -178,14 +175,13 @@ def get_users(authorization: str | None = Header(default=None)):
     }
 
 
-@app.post("/users")
+@app.post("/users", status_code=status.HTTP_201_CREATED)
 def create_user(user: UserCreate):
     return {
         "id": 3,
         "username": user.username,
         "email": user.email,
         "role": "user",
-        "message": "User account created successfully",
     }
 
 
@@ -205,7 +201,6 @@ def login(req: LoginRequest):
         "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
         "user_id": 1,
         "username": req.username,
-        "message": "Login successful",
     }
 
 
@@ -214,4 +209,4 @@ def logout(authorization: str | None = Header(default=None)):
     if authorization is None or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
 
-    return {"message": "Logout successful"}
+    return {}
