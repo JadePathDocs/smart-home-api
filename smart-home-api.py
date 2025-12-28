@@ -93,8 +93,11 @@ def delete_device(device_id: int, authorization: str | None = Header(default=Non
 
 # --- Automations endpoint ---
 
+
 @app.get("/automations")
 def get_automations():
+    # Trigger and action stored as strings for engineering simplicity; production
+    # systems would structure triggers/actions differently
     return {
         "automations": [
             {
