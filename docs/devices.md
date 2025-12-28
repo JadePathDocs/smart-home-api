@@ -19,17 +19,19 @@ curl -X GET 'http://127.0.0.1:8000/devices' \
 
 ```json
 {
-    "devices": [
-        {
-          "id": 1, "name": "Living Room Light", 
-          "device_type": "light", 
-          "is_active": true
-        },
-        {
-          "id": 2, "name": "Bedroom Thermostat", 
-          "device_type": "thermostat", 
-          "is_active": false
-        }
+  "devices": [
+      {
+        "id": 1, 
+        "name": "Living Room Light", 
+        "device_type": "light", 
+        "is_active": true
+      },
+      {
+        "id": 2, 
+        "name": "Bedroom Thermostat", 
+        "device_type": "thermostat", 
+        "is_active": false
+      }
     ]
 }
 ```
@@ -184,10 +186,10 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
 
 ```json
 {
-    "id": 3,
-    "name": "Desk Lamp",
-    "device_type": "light",
-    "is_active": false    
+  "id": 3,
+  "name": "Desk Lamp",
+  "device_type": "light",
+  "is_active": false    
 }
 ```
 
@@ -282,8 +284,8 @@ curl -X PUT 'http://127.0.0.1:8000/devices/3/state' \
 
 ```json
 {
-    "id": 3,    
-    "is_active": true    
+  "id": 3,    
+  "is_active": true    
 }
 ```
 
