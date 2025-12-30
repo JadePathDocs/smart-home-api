@@ -55,7 +55,7 @@ curl -X GET 'http://127.0.0.1:8000/devices' \
     <tr>
       <td></td>
       <td><b>id</b></td>
-      <td>A system-assigned ID for the device.</td>
+      <td>The system-assigned ID for the device.</td>
       <td>Integer</td>
     </tr>
     <tr>
@@ -67,7 +67,7 @@ curl -X GET 'http://127.0.0.1:8000/devices' \
     <tr>
       <td></td>
       <td><b>device_type</b></td>
-      <td>A description of the type of home device.</td>
+      <td>The description of the type of home device.</td>
       <td>String</td>
     </tr>
     <tr>
@@ -116,7 +116,7 @@ curl -X GET 'http://127.0.0.1:8000/devices/3' \
   <tbody>
     <tr>
       <td><b>id</b></td>
-      <td>A system-assigned ID for the device.</td>
+      <td>The system-assigned ID for the device.</td>
       <td>Integer</td>
     </tr>
     <tr>
@@ -126,7 +126,7 @@ curl -X GET 'http://127.0.0.1:8000/devices/3' \
     </tr>
     <tr>
       <td><b>device_type</b></td>
-      <td>A description of the type of home device.</td>
+      <td>The description of the type of home device.</td>
       <td>String</td>
     </tr>
     <tr>
@@ -206,7 +206,7 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
   <tbody>
     <tr>
       <td><b>id</b></td>
-      <td>A system-assigned ID for the device.</td>
+      <td>The system-assigned ID for the device.</td>
       <td>Integer</td>
     </tr>
     <tr>
@@ -216,7 +216,7 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
     </tr>
     <tr>
       <td><b>device_type</b></td>
-      <td>A description of the type of home device.</td>
+      <td>The description of the type of home device.</td>
       <td>String</td>
     </tr>
     <tr>
@@ -302,7 +302,7 @@ curl -X PUT 'http://127.0.0.1:8000/devices/3/state' \
   <tbody>
     <tr>
       <td><b>id</b></td>
-      <td>A system-assigned ID for the device.</td>
+      <td>The system-assigned ID for the device.</td>
       <td>Integer</td>
     </tr>
     <tr>
