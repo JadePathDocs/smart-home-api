@@ -246,7 +246,7 @@ curl -X DELETE 'http://127.0.0.1:8000/devices/3' \
 
 `PUT /devices/{device_id}/state`
 
-Activates or deactivates a device.
+Activates or deactivates a device. `{device_id}` is an integer.
 
 ### Sample request
 
