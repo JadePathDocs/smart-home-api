@@ -221,7 +221,7 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
     </tr>
     <tr>
       <td><b>is_active</b></td>
-      <td>Whether the device is active.</td>
+      <td>Whether the device is active. Defaults to <code>false</code> after creation.</td>
       <td>Boolean</td>
     </tr>
   </tbody>
