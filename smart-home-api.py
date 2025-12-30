@@ -150,8 +150,7 @@ def update_automation(automation_id: int, update: AutomationUpdate, authorizatio
     
     return {
         "id": automation_id,
-        "enabled": update.enabled,
-        "message": "Automation updated successfully",
+        "enabled": update.enabled,        
     }
 
 
