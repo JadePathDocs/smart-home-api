@@ -196,7 +196,7 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
     </tr>
     <tr>
       <td><b>location</b></td>
-      <td>The location of the device. Defaults to <code>null</code>.</td>
+      <td>The location of the device. Default is <code>null</code>.</td>
       <td>String</td>
       <td>Optional</td>
     </tr>
