@@ -24,12 +24,14 @@ curl -X GET 'http://127.0.0.1:8000/devices' \
         "id": 1, 
         "name": "Living Room Light", 
         "device_type": "light", 
+        "location": null,
         "is_active": true
       },
       {
         "id": 2, 
         "name": "Bedroom Thermostat", 
         "device_type": "thermostat", 
+        "location": "Bedroom",
         "is_active": false
       }
     ]
@@ -72,6 +74,12 @@ curl -X GET 'http://127.0.0.1:8000/devices' \
     </tr>
     <tr>
       <td></td>
+      <td><b>location</b></td>
+      <td>The location of the device.</td>
+      <td>String</td>
+    </tr>
+    <tr>
+      <td></td>
       <td><b>is_active</b></td>
       <td>Whether the device is active.</td>
       <td>Boolean</td>
@@ -99,6 +107,7 @@ curl -X GET 'http://127.0.0.1:8000/devices/3' \
   "id": 3,
   "name": "Living Room Light",
   "device_type": "light",
+  "location": "Living Room",
   "is_active": true
 }
 ```
@@ -130,6 +139,11 @@ curl -X GET 'http://127.0.0.1:8000/devices/3' \
       <td>String</td>
     </tr>
     <tr>
+      <td><b>location</b></td>
+      <td>The location of the device.</td>
+      <td>String</td>
+    </tr>
+    <tr>
       <td><b>is_active</b></td>
       <td>Whether the device is active.</td>
       <td>Boolean</td>
@@ -151,7 +165,8 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
   -H 'Content-Type: application/json' \
   -d '{
   "name": "Desk Lamp",
-  "device_type": "light"
+  "device_type": "light",
+  "location": "Office"
 }'
 ```
 
@@ -179,6 +194,12 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
       <td>String</td>
       <td>Required</td>
     </tr>
+    <tr>
+      <td><b>location</b></td>
+      <td>The location of the device. Defaults to <code>null</code>.</td>
+      <td>String</td>
+      <td>Optional</td>
+    </tr>
   </tbody>
 </table>
 
@@ -189,6 +210,7 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
   "id": 3,
   "name": "Desk Lamp",
   "device_type": "light",
+  "location": "Office",
   "is_active": false    
 }
 ```
@@ -217,6 +239,11 @@ curl -X POST 'http://127.0.0.1:8000/devices' \
     <tr>
       <td><b>device_type</b></td>
       <td>The description of the type of home device.</td>
+      <td>String</td>
+    </tr>
+    <tr>
+      <td><b>location</b></td>
+      <td>The location of the device.</td>
       <td>String</td>
     </tr>
     <tr>
