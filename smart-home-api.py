@@ -200,13 +200,11 @@ def get_users(authorization: str | None = Header(default=None)):
                 "id": 1,
                 "username": "admin",
                 "email": "admin@smarthome.local",
-                "role": "admin"
             },
             {
                 "id": 2,
                 "username": "ashley",
                 "email": "ashley@example.com",
-                "role": "user"
             },
         ]
     }
@@ -218,7 +216,6 @@ def create_user(user: UserCreate):
         "id": 3,
         "username": user.username,
         "email": user.email,
-        "role": "user",
     }
 
 
