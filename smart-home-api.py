@@ -14,6 +14,7 @@ def read_root():
 class DeviceCreate(BaseModel):
     name: str
     device_type: str
+    location: str | None = None
 
 
 class DeviceStateUpdate(BaseModel):
@@ -24,6 +25,7 @@ class AutomationCreate(BaseModel):
     name: str
     trigger: str
     action: str
+    priority: int = 0
 
 
 class AutomationUpdate(BaseModel):
@@ -47,8 +49,20 @@ class LoginRequest(BaseModel):
 def get_devices():
     return {
         "devices": [
-            {"id": 1, "name": "Living Room Light", "device_type": "light", "is_active": True},
-            {"id": 2, "name": "Bedroom Thermostat", "device_type": "thermostat", "is_active": False},
+            {
+                "id": 1,
+                "name": "Living Room Light",
+                "device_type": "light",
+                "location": "Living Room",
+                "is_active": True,
+            },
+            {
+                "id": 2,
+                "name": "Bedroom Thermostat",
+                "device_type": "thermostat",
+                "location": "Bedroom",
+                "is_active": False,
+            },
         ]
     }
 
@@ -68,6 +82,7 @@ def create_device(device: DeviceCreate, authorization: str | None = Header(defau
         "id": 3,
         "name": device.name,
         "device_type": device.device_type,
+        "location": device.location,
         "is_active": False,        
     }
 
@@ -125,6 +140,7 @@ def get_automation(automation_id: int):
         "name": "Sunset Lighting",
         "trigger": "sunset",
         "action": "turn on living room lights",
+        "priority": 0,
         "enabled": True,
     }
 
@@ -139,6 +155,7 @@ def create_automation(automation: AutomationCreate, authorization: str | None = 
         "name": automation.name,
         "trigger": automation.trigger,
         "action": automation.action,
+        "priority": automation.priority,
         "enabled": True,
     }
 
