@@ -25,6 +25,7 @@ curl -X GET 'http://127.0.0.1:8000/automations' \
       "name": "Sunset Lighting",
       "trigger": "sunset",
       "action": "turn on living room lights",
+      "priority": 1,
       "enabled": true
     },
     {
@@ -32,6 +33,7 @@ curl -X GET 'http://127.0.0.1:8000/automations' \
       "name": "Morning Thermostat",
       "trigger": "7:00 AM weekdays",
       "action": "set temperature to 70°F",
+      "priority": 0,
       "enabled": false
     }
   ]
@@ -80,6 +82,12 @@ curl -X GET 'http://127.0.0.1:8000/automations' \
     </tr>
     <tr>
       <td></td>
+      <td><b>priority</b></td>
+      <td>Assigned priority for the automation. Lower numbers are higher priority.</td>
+      <td>Integer</td>
+    </tr>
+    <tr>
+      <td></td>
       <td><b>enabled</b></td>
       <td>Whether the automation is enabled.</td>
       <td>Boolean</td>
@@ -108,6 +116,7 @@ curl -X GET 'http://127.0.0.1:8000/automations/1' \
     "name": "Sunset Lighting",
     "trigger": "sunset",
     "action": "turn on living room lights",
+    "priority": 0,
     "enabled": true
 }
 ```
@@ -144,6 +153,11 @@ curl -X GET 'http://127.0.0.1:8000/automations/1' \
       <td>String</td>
     </tr>
     <tr>
+      <td><b>priority</b></td>
+      <td>Assigned priority for the automation. Lower numbers are higher priority.</td>
+      <td>Integer</td>
+    </tr>
+    <tr>
       <td><b>enabled</b></td>
       <td>Whether the automation is enabled.</td>
       <td>Boolean</td>
@@ -166,7 +180,8 @@ curl -X POST 'http://127.0.0.1:8000/automations' \
   -d '{
   "name": "Turn off ceiling fan after two hours",
   "trigger": "Ceiling fan has been on for two hours",
-  "action": "Deactivate ceiling fan"
+  "action": "Deactivate ceiling fan",
+  "priority": 1
 }'
 ```
 
@@ -200,6 +215,12 @@ curl -X POST 'http://127.0.0.1:8000/automations' \
       <td>String</td>
       <td>Required</td>
     </tr>
+    <tr>
+      <td><b>priority</b></td>
+      <td>Assigned priority for the automation. Lower numbers are higher priority.</td>
+      <td>Integer</td>
+      <td>Optional, default is 0</td>
+    </tr>
   </tbody>
 </table>
 
@@ -211,6 +232,7 @@ curl -X POST 'http://127.0.0.1:8000/automations' \
     "name": "Turn off ceiling fan after two hours",
     "trigger": "Ceiling fan has been on for two hours",
     "action": "Deactivate ceiling fan",
+    "priority": 1,
     "enabled": true
 }
 ```
@@ -245,6 +267,11 @@ curl -X POST 'http://127.0.0.1:8000/automations' \
       <td><b>action</b></td>
       <td>The description of actions taken by the automation.</td>
       <td>String</td>
+    </tr>
+    <tr>
+      <td><b>priority</b></td>
+      <td>Assigned priority for the automation. Lower numbers are higher priority.</td>
+      <td>Integer</td>
     </tr>
     <tr>
       <td><b>enabled</b></td>
