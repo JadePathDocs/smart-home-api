@@ -197,12 +197,12 @@ def get_users(authorization: str | None = Header(default=None)):
     return {
         "users": [
             {
-                "id": 1,
+                "user_id": 1,
                 "username": "admin",
                 "email": "admin@smarthome.local",
             },
             {
-                "id": 2,
+                "user_id": 2,
                 "username": "ashley",
                 "email": "ashley@example.com",
             },
@@ -213,7 +213,7 @@ def get_users(authorization: str | None = Header(default=None)):
 @app.post("/users", status_code=status.HTTP_201_CREATED)
 def create_user(user: UserCreate):
     return {
-        "id": 3,
+        "user_id": 3,
         "username": user.username,
         "email": user.email,
     }
