@@ -69,7 +69,13 @@ def get_devices():
 
 @app.get("/devices/{device_id}")
 def get_device(device_id: int):
-    return {"id": device_id, "name": "Living Room Light", "device_type": "light", "is_active": True}
+    return {
+        "id": device_id, 
+        "name": "Living Room Light", 
+        "device_type": "light", 
+        "location": "Living Room",
+        "is_active": True
+    }
 
 
 @app.post("/devices", status_code=status.HTTP_201_CREATED)
@@ -120,6 +126,7 @@ def get_automations():
                 "name": "Sunset Lighting",
                 "trigger": "sunset",
                 "action": "turn on living room lights",
+                "priority": 1,
                 "enabled": True,
             },
             {
@@ -127,6 +134,7 @@ def get_automations():
                 "name": "Morning Thermostat",
                 "trigger": "7:00 AM weekdays",
                 "action": "set temperature to 70°F",
+                "priority": 0,
                 "enabled": False,
             },
         ]
@@ -188,8 +196,18 @@ def get_users(authorization: str | None = Header(default=None)):
     
     return {
         "users": [
-            {"id": 1, "username": "admin", "email": "admin@smarthome.local", "role": "admin"},
-            {"id": 2, "username": "ashley", "email": "ashley@example.com", "role": "user"},
+            {
+                "id": 1,
+                "username": "admin",
+                "email": "admin@smarthome.local",
+                "role": "admin"
+            },
+            {
+                "id": 2,
+                "username": "ashley",
+                "email": "ashley@example.com",
+                "role": "user"
+            },
         ]
     }
 
