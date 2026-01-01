@@ -6,7 +6,7 @@ Endpoints controlling the devices that the Smart Home system operates.
 
 `GET /devices`
 
-Returns a JSON object containing a `devices` array.
+Returns a JSON object containing a `devices` array. Authentication not required.
 
 ### Sample request
 
@@ -91,7 +91,7 @@ curl -X GET 'http://127.0.0.1:8000/devices' \
 
 `GET /devices/{device_id}`
 
-Returns a JSON object containing details for a specified device. `{device_id}` is an integer.
+Returns a JSON object containing details for a specified device. `{device_id}` is an integer. Authentication not required.
 
 ### Sample request
 

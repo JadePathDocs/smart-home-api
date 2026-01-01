@@ -6,7 +6,7 @@ Endpoints controlling automations for devices on the Smart Home system.
 
 `GET /automations`
 
-Returns a JSON object containing an `automations` array.
+Returns a JSON object containing an `automations` array. Authentication not required.
 
 ### Sample request
 
@@ -99,7 +99,7 @@ curl -X GET 'http://127.0.0.1:8000/automations' \
 
 `GET /automations/{automation_id}`
 
-Returns a JSON object containing details for a specified automation. `{automation_id}` is an integer.
+Returns a JSON object containing details for a specified automation. `{automation_id}` is an integer. Authentication not required.
 
 ### Sample request
 
