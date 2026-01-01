@@ -76,7 +76,7 @@ curl -X GET 'http://127.0.0.1:8000/users' \
 
 `POST /users`
 
-Creates a user account.
+Creates a user account. Authentication not required.
 
 ### Sample request
 
