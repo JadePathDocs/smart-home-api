@@ -12,8 +12,7 @@ Returns a JSON object containing a `users` array.
 
 ```bash
 curl -X GET 'http://127.0.0.1:8000/users' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9' \
-  -H 'accept: application/json'
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
 ```
 
 ### Sample response
