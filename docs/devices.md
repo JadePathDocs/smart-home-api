@@ -11,8 +11,7 @@ Returns a JSON object containing a `devices` array. Authentication not required.
 ### Sample request
 
 ```bash
-curl -X GET 'http://127.0.0.1:8000/devices' \
-  -H 'accept: application/json'
+curl -X GET 'http://127.0.0.1:8000/devices'
 ```
 
 ### Sample response
@@ -96,8 +95,7 @@ Returns a JSON object containing details for a specified device. `{device_id}` i
 ### Sample request
 
 ```bash
-curl -X GET 'http://127.0.0.1:8000/devices/3' \
-  -H 'accept: application/json'
+curl -X GET 'http://127.0.0.1:8000/devices/3'
 ```
 
 ### Sample response

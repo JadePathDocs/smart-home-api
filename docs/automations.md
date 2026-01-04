@@ -11,8 +11,7 @@ Returns a JSON object containing an `automations` array. Authentication not requ
 ### Sample request
 
 ```bash
-curl -X GET 'http://127.0.0.1:8000/automations' \
-  -H 'accept: application/json'
+curl -X GET 'http://127.0.0.1:8000/automations'
 ```
 
 ### Sample response
@@ -104,8 +103,7 @@ Returns a JSON object containing details for a specified automation. `{automatio
 ### Sample request
 
 ```bash
-curl -X GET 'http://127.0.0.1:8000/automations/1' \
-  -H 'accept: application/json'
+curl -X GET 'http://127.0.0.1:8000/automations/1'
 ```
 
 ### Sample response
