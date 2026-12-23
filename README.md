@@ -80,7 +80,7 @@ Sample response:
 
 ```json
 {
-  "id": 3,
+  "id": 1,
   "name": "Living Room Light",
   "device_type": "light",
   "location": "Living Room",
