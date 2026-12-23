@@ -4,7 +4,7 @@ This repo hosts API documentation based on a mock smart home API. While many val
 
 ## Getting started
 
-**smart-home-api** manages a set of devices in a home for remote access, along with automations that can be run on them. This is a REST API that uses JSON and token authentication. All API responses are returned in JSON format.
+**smart-home-api** manages a set of devices in a home for remote access, along with automations that can be run on them. This is a REST API that uses JSON and token authentication. All API responses with response bodies are in JSON format.
 
 ### Authentication
 
